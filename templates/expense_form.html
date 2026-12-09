@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Add expense</h1>
+<div class="card">
+<form method="post">
+  <input type="hidden" name="submission_token" value="{{ form.get('submission_token', '') }}">
+  <div class="row">
+    <div><label for="amount">Amount</label>
+      <input id="amount" name="amount" type="number" step="0.01" min="0.01" value="{{ form.get('amount', '') }}" required></div>
+    <div><label for="currency">Currency</label>
+      <select id="currency" name="currency">
+        {% for c in currencies %}<option {% if c == form.get('currency', default_currency) %}selected{% endif %}>{{ c }}</option>{% endfor %}
+      </select></div>
+    <div><label for="expense_date">Date</label>
+      <input id="expense_date" name="expense_date" type="date" value="{{ form.get('expense_date', '') }}" required></div>
+  </div>
+  <div class="row">
+    <div><label for="category_id">Category</label>
+      <select id="category_id" name="category_id" required>
+        <option value="">Choose…</option>
+        {% for c in categories %}<option value="{{ c.id }}" {% if form.get('category_id')|string == c.id|string %}selected{% endif %}>{{ c.name }}</option>{% endfor %}
+      </select></div>
+    <div><label for="payment_method">Payment method</label>
+      <select id="payment_method" name="payment_method">
+        {% for p in payment_methods %}<option {% if p == form.get('payment_method') %}selected{% endif %}>{{ p }}</option>{% endfor %}
+      </select></div>
+  </div>
+  <label for="note">Note (optional)</label>
+  <input id="note" name="note" maxlength="200" value="{{ form.get('note', '') }}">
+  <button type="submit">Save expense</button>
+  <a class="btn secondary" href="{{ url_for('expense_ledger.categories') }}">Manage categories</a>
+</form>
+</div>
+{% endblock %}

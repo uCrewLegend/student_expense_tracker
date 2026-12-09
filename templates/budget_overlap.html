@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>A budget already exists</h1>
+<div class="card">
+  <p>You already have an active <strong>{{ existing.scope }}</strong> budget for
+     {{ existing.start_date }} to {{ existing.end_date }}:
+     {{ '%.2f'|format(existing.used) }} used of {{ '%.2f'|format(existing.limit_amount) }}.</p>
+  <p>Would you like to edit the existing budget instead?</p>
+  <a class="btn" href="{{ url_for('budget.edit_budget', budget_id=existing.budget_id) }}">Edit existing budget</a>
+  <a class="btn secondary" href="{{ url_for('budget.list_budgets') }}">Cancel</a>
+</div>
+{% endblock %}

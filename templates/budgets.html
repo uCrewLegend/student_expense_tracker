@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Budgets</h1>
+<p><a class="btn" href="{{ url_for('budget.new_budget') }}">New budget</a></p>
+<table>
+  <tr><th>Scope</th><th>Period</th><th>Limit</th><th style="width:25%">Used</th><th>State</th><th></th></tr>
+  {% for b, s in budgets %}
+  <tr>
+    <td>{{ b.scope_name }}</td>
+    <td>{{ b.period_type|capitalize }}{% if s %}<br><span class="muted">{{ s.start_date }} to {{ s.end_date }}</span>{% endif %}</td>
+    <td>{{ '%.2f'|format(b.limit_amount) }}<br><span class="muted">alert at {{ b.alert_threshold }}%</span></td>
+    <td>{% if s %}<div class="bar {{ s.level }}"><span style="width: {{ [s.percent_used, 100]|min }}%"></span></div>
+        <span class="muted">{{ '%.2f'|format(s.used) }} used, {{ '%.2f'|format(s.remaining) }} left</span>{% endif %}</td>
+    <td>{{ b.status|capitalize }}{% if s and b.status == 'active' %}<br><span class="level {{ s.level }}">{{ {'within': 'Within limit', 'near': 'Near limit', 'exceeded': 'Exceeded'}[s.level] }}</span>{% endif %}</td>
+    <td>
+      {% if b.status == 'active' %}
+      <a class="btn small" href="{{ url_for('budget.edit_budget', budget_id=b.id) }}">Edit</a>
+      <form class="inline" method="post" action="{{ url_for('budget.deactivate', budget_id=b.id) }}"><button class="small secondary">Deactivate</button></form>
+      {% endif %}
+      <form class="inline" method="post" action="{{ url_for('budget.delete', budget_id=b.id) }}"
+            onsubmit="return confirm('Delete this budget? Closed periods are kept as history.')"><button class="small danger">Delete</button></form>
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="6">No budgets yet.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

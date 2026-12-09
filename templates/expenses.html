@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Expenses</h1>
+<form method="get" class="card">
+  <div class="row">
+    <div><label>From</label><input type="date" name="start" value="{{ filters.get('start', '') }}"></div>
+    <div><label>To</label><input type="date" name="end" value="{{ filters.get('end', '') }}"></div>
+  </div>
+  <button type="submit">Filter</button>
+  <a class="btn secondary" href="{{ url_for('expense_ledger.list_expenses') }}">Clear</a>
+</form>
+<p><strong>Total: {{ '%.2f'|format(total) }} {{ user.default_currency }}</strong></p>
+<table>
+  <tr><th>Date</th><th>Category</th><th>Payment</th><th>Note</th><th>Amount</th><th></th></tr>
+  {% for e in expenses %}
+  <tr>
+    <td>{{ e.expense_date }}</td><td>{{ e.category }}</td><td>{{ e.payment_method }}</td><td>{{ e.note or '' }}</td>
+    <td>{{ '%.2f'|format(e.converted_amount) }}
+      {% if e.currency != user.default_currency %}<br><span class="muted">{{ e.amount }} {{ e.currency }} @ {{ e.exchange_rate }}{% if e.is_estimated %} (estimated){% endif %}</span>{% endif %}</td>
+    <td><form class="inline" method="post" action="{{ url_for('expense_ledger.delete_expense', expense_id=e.id) }}"
+              onsubmit="return confirm('Delete this expense?')"><button class="small danger">Delete</button></form></td>
+  </tr>
+  {% else %}
+  <tr><td colspan="6">No expenses found.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Add income</h1>
+<div class="card">
+<form method="post">
+  <div class="row">
+    <div><label for="amount">Amount ({{ user.default_currency }})</label>
+      <input id="amount" name="amount" type="number" step="0.01" min="0.01" value="{{ form.get('amount', '') }}" required></div>
+    <div><label for="income_date">Date</label>
+      <input id="income_date" name="income_date" type="date" value="{{ form.get('income_date', '') }}" required></div>
+  </div>
+  <label for="source">Source (allowance, stipend, part-time job)</label>
+  <input id="source" name="source" value="{{ form.get('source', '') }}" required>
+  <button type="submit">Save income</button>
+</form>
+</div>
+{% endblock %}

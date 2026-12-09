@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Notifications</h1>
+<table>
+  <tr><th>Time</th><th>Message</th><th>Channel</th><th>Delivery</th></tr>
+  {% for n in items %}
+  <tr><td>{{ n.created_at }}</td><td>{% if not n.is_read %}<strong>{{ n.message }}</strong>{% else %}{{ n.message }}{% endif %}</td>
+      <td>{{ n.channel }}</td><td>{{ n.status }}{% if n.status == 'failed' %} (will retry){% endif %}</td></tr>
+  {% else %}
+  <tr><td colspan="4">No notifications.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

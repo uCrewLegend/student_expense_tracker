@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ 'Edit budget: ' ~ editing.scope_name if editing else 'New budget' }}</h1>
+<div class="card">
+<form method="post">
+  {% if not editing %}
+  <div class="row">
+    <div><label for="scope">Scope</label>
+      <select id="scope" name="scope">
+        <option value="overall">Overall (all spending)</option>
+        {% for c in categories %}<option value="{{ c.id }}" {% if form.get('scope')|string == c.id|string %}selected{% endif %}>{{ c.name }}</option>{% endfor %}
+      </select></div>
+    <div><label for="period_type">Period</label>
+      <select id="period_type" name="period_type">
+        {% for p in ['weekly', 'monthly', 'semester', 'custom'] %}
+        <option value="{{ p }}" {% if form.get('period_type', 'monthly') == p %}selected{% endif %}>{{ p|capitalize }}</option>
+        {% endfor %}
+      </select></div>
+  </div>
+  <div class="row">
+    <div><label for="start_date">Start date (custom only)</label><input id="start_date" type="date" name="start_date" value="{{ form.get('start_date', '') }}"></div>
+    <div><label for="end_date">End date (custom only)</label><input id="end_date" type="date" name="end_date" value="{{ form.get('end_date', '') }}"></div>
+  </div>
+  {% endif %}
+  <div class="row">
+    <div><label for="limit_amount">Limit ({{ user.default_currency }})</label>
+      <input id="limit_amount" name="limit_amount" type="number" step="0.01" min="0.01" value="{{ form.get('limit_amount', '') }}" required></div>
+    <div><label for="alert_threshold">Alert threshold (%)</label>
+      <input id="alert_threshold" name="alert_threshold" type="number" min="1" max="100" value="{{ form.get('alert_threshold', 80) }}"></div>
+  </div>
+  <button type="submit">Save budget</button>
+  <a class="btn secondary" href="{{ url_for('budget.list_budgets') }}">Cancel</a>
+</form>
+</div>
+{% endblock %}

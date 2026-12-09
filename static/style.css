@@ -1,0 +1,44 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: #f5f7fa; color: #263238; }
+header { background: #1f3a66; color: #fff; padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+header .brand { font-weight: 700; font-size: 18px; margin-right: auto; }
+header a { color: #fff; text-decoration: none; font-size: 14px; }
+header a:hover { text-decoration: underline; }
+.badge { background: #e53935; border-radius: 10px; padding: 1px 7px; font-size: 12px; }
+main { max-width: 1000px; margin: 24px auto; padding: 0 16px; }
+h1 { font-size: 24px; margin: 0 0 16px; }
+h2 { font-size: 18px; margin: 24px 0 10px; }
+.card { background: #fff; border: 1px solid #dde3ea; border-radius: 8px; padding: 18px; margin-bottom: 16px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.stat { background: #fff; border: 1px solid #dde3ea; border-radius: 8px; padding: 14px; }
+.stat .label { font-size: 13px; color: #607d8b; }
+.stat .value { font-size: 22px; font-weight: 700; margin-top: 4px; }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e6ebf0; font-size: 14px; }
+th { background: #edf3fa; }
+form.inline { display: inline; }
+label { display: block; font-size: 14px; margin: 10px 0 4px; font-weight: 600; }
+input, select, textarea { width: 100%; padding: 8px; border: 1px solid #b0bec5; border-radius: 5px; font-size: 14px; }
+input[type=checkbox], input[type=radio] { width: auto; }
+.row { display: flex; gap: 12px; flex-wrap: wrap; }
+.row > div { flex: 1; min-width: 150px; }
+button, .btn { display: inline-block; background: #1f3a66; color: #fff; border: 0; border-radius: 5px; padding: 8px 14px; font-size: 14px; cursor: pointer; text-decoration: none; margin-top: 12px; }
+.btn.secondary, button.secondary { background: #78909c; }
+button.danger { background: #c62828; }
+button.small { padding: 4px 9px; margin: 0; font-size: 12px; }
+.flash { padding: 10px 14px; border-radius: 6px; margin-bottom: 10px; font-size: 14px; }
+.flash.success { background: #e8f5e9; border: 1px solid #a5d6a7; }
+.flash.error { background: #fce4e4; border: 1px solid #ef9a9a; }
+.flash.warning { background: #fff2cc; border: 1px solid #ffe082; }
+.flash.info { background: #e3f2fd; border: 1px solid #90caf9; }
+.bar { background: #e6ebf0; border-radius: 4px; height: 10px; overflow: hidden; }
+.bar > span { display: block; height: 100%; background: #2e7d32; }
+.bar.near > span { background: #f9a825; }
+.bar.exceeded > span { background: #c62828; }
+.level { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 10px; }
+.level.within { background: #e8f5e9; color: #2e7d32; }
+.level.near { background: #fff2cc; color: #8d6e00; }
+.level.exceeded { background: #fce4e4; color: #c62828; }
+.muted { color: #78909c; font-size: 13px; }
+.auth { max-width: 380px; margin: 60px auto; }
+.btn.small { padding: 4px 9px; margin: 0; font-size: 12px; }

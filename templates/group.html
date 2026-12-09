@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ group.name }}</h1>
+<p><a class="btn" href="{{ url_for('shared_expenses.add_shared_expense', group_id=group.id) }}">Add shared expense</a></p>
+
+<h2>Balances</h2>
+{% if debts %}
+<table>
+  <tr><th>Who owes</th><th>To</th><th>Amount</th><th></th></tr>
+  {% for d in debts %}
+  <tr><td>{{ d.from }}</td><td>{{ d.to }}</td><td>{{ '%.2f'|format(d.amount) }}</td>
+    <td><form class="inline" method="post" action="{{ url_for('shared_expenses.settle', group_id=group.id) }}">
+      <input type="hidden" name="from_id" value="{{ d.from_id }}"><input type="hidden" name="to_id" value="{{ d.to_id }}">
+      <input type="hidden" name="amount" value="{{ d.amount }}"><button class="small secondary">Record as settled</button></form></td></tr>
+  {% endfor %}
+</table>
+<p class="muted">Settlements are recorded by hand. The system moves no money.</p>
+{% else %}
+<p>Everyone is settled up.</p>
+{% endif %}
+
+<h2>Shared expenses</h2>
+<table>
+  <tr><th>Date</th><th>Description</th><th>Category</th><th>Paid by</th><th>Split</th><th>Amount</th></tr>
+  {% for e in expenses %}
+  <tr><td>{{ e.expense_date }}</td><td>{{ e.description }}</td><td>{{ e.category }}</td><td>{{ e.payer_name }}</td><td>{{ e.split_method }}</td><td>{{ '%.2f'|format(e.amount) }}</td></tr>
+  {% else %}
+  <tr><td colspan="6">No shared expenses yet.</td></tr>
+  {% endfor %}
+</table>
+
+<h2>Members</h2>
+<table>
+  <tr><th>Name</th><th>Email</th><th>Role</th></tr>
+  {% for m in members %}<tr><td>{{ m.name }}</td><td>{{ m.email }}</td><td>{{ m.role }}</td></tr>{% endfor %}
+</table>
+<div class="card">
+<form method="post" action="{{ url_for('shared_expenses.add_member', group_id=group.id) }}">
+  <label for="email">Add a member by university email</label>
+  <input id="email" name="email" type="email" required>
+  <button type="submit">Add member</button>
+</form>
+<form method="post" action="{{ url_for('shared_expenses.leave', group_id=group.id) }}" onsubmit="return confirm('Leave this group?')">
+  <button class="danger">Leave group</button>
+</form>
+</div>
+{% endblock %}

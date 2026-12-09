@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Spending summary</h1>
+<form method="get" class="card">
+  <div class="row">
+    <div><label>From</label><input type="date" name="start" value="{{ s.start }}"></div>
+    <div><label>To</label><input type="date" name="end" value="{{ s.end }}"></div>
+    <div><label>Category</label>
+      <select name="category_id"><option value="">All</option>
+        {% for c in categories %}<option value="{{ c.id }}" {% if s.category_id == c.id %}selected{% endif %}>{{ c.name }}</option>{% endfor %}
+      </select></div>
+    <div><label>Payment method</label>
+      <select name="payment_method"><option value="">All</option>
+        {% for p in payment_methods %}<option {% if s.payment_method == p %}selected{% endif %}>{{ p }}</option>{% endfor %}
+      </select></div>
+  </div>
+  <button type="submit">Apply</button>
+  <a class="btn secondary" href="{{ url_for('reporting.summary') }}">Reset</a>
+  <a class="btn secondary" href="{{ url_for('reporting.export', start=s.start, end=s.end, category_id=s.category_id or '', payment_method=s.payment_method or '') }}">Export CSV</a>
+</form>
+
+{% if s.has_estimated %}
+<div class="flash warning">Some totals use estimated exchange rates.</div>
+{% endif %}
+
+{% if not s.has_expenses %}
+<div class="card">No expenses recorded for this period.
+  <a href="{{ url_for('expense_ledger.add_expense') }}">Log an expense</a>.</div>
+{% endif %}
+
+<div class="grid">
+  <div class="stat"><div class="label">Total spending</div><div class="value">{{ '%.2f'|format(s.total_spending) }}</div></div>
+  <div class="stat"><div class="label">Total income</div><div class="value">{{ '%.2f'|format(s.total_income) }}</div></div>
+  <div class="stat"><div class="label">Net balance</div><div class="value">{{ '%.2f'|format(s.net_balance) }}</div></div>
+</div>
+
+{% if s.has_expenses %}
+<h2>By category</h2>
+<table>
+  <tr><th>Category</th><th style="width:40%">Share</th><th>Amount</th></tr>
+  {% for c in s.by_category %}
+  <tr>
+    <td><a href="{{ url_for('reporting.category_details', category_id=c.id, start=s.start, end=s.end) }}">{{ c.name }}</a></td>
+    <td><div class="bar"><span style="width: {{ c.percent }}%"></span></div><span class="muted">{{ c.percent }}%</span></td>
+    <td>{{ '%.2f'|format(c.total) }}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+<h2>By payment method</h2>
+<table>
+  <tr><th>Payment method</th><th>Amount</th></tr>
+  {% for p in s.by_payment_method %}<tr><td>{{ p.payment_method }}</td><td>{{ '%.2f'|format(p.total) }}</td></tr>{% endfor %}
+</table>
+
+<h2>Weekly trend</h2>
+{% set peak = (s.trend|map(attribute='total')|max) or 1 %}
+<table>
+  <tr><th>Week</th><th style="width:50%"></th><th>Amount</th></tr>
+  {% for t in s.trend %}
+  <tr><td>{{ t.label }}</td><td><div class="bar"><span style="width: {{ (t.total / peak * 100)|round(1) }}%"></span></div></td><td>{{ '%.2f'|format(t.total) }}</td></tr>
+  {% endfor %}
+</table>
+{% endif %}
+
+<h2>Budget status</h2>
+{% include "_budget_bars.html" %}
+{% endblock %}

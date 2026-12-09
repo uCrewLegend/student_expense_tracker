@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ rows[0].category if rows else 'Category' }}: {{ start }} to {{ end }}</h1>
+<table>
+  <tr><th>Date</th><th>Description</th><th>Payment</th><th>Source</th><th>Amount</th></tr>
+  {% for r in rows %}
+  <tr><td>{{ r.spend_date }}</td><td>{{ r.description }}</td><td>{{ r.payment_method }}</td><td>{{ r.source }}</td><td>{{ '%.2f'|format(r.amount) }}</td></tr>
+  {% else %}
+  <tr><td colspan="5">No spending in this category for the period.</td></tr>
+  {% endfor %}
+</table>
+<p><a class="btn secondary" href="{{ url_for('reporting.summary', start=start, end=end) }}">Back to summary</a></p>
+{% endblock %}

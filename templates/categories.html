@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Categories</h1>
+<div class="card">
+<form method="post">
+  <label for="name">New personal category</label>
+  <input id="name" name="name" maxlength="40" required>
+  <button type="submit">Add category</button>
+</form>
+</div>
+<table>
+  <tr><th>Name</th><th>Type</th></tr>
+  {% for c in categories %}
+  <tr><td>{{ c.name }}</td><td>{{ 'Predefined' if c.owner_id is none else 'Personal' }}</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

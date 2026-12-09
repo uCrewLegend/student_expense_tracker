@@ -1,0 +1,17 @@
+{% if s.budgets %}
+<table>
+  <tr><th>Budget</th><th>Period</th><th style="width:30%">Used</th><th>Remaining</th><th>Status</th></tr>
+  {% for b in s.budgets %}
+  <tr>
+    <td>{{ b.scope }}</td>
+    <td>{{ b.start_date }} to {{ b.end_date }}</td>
+    <td><div class="bar {{ b.level }}"><span style="width: {{ [b.percent_used, 100]|min }}%"></span></div>
+        <span class="muted">{{ '%.2f'|format(b.used) }} of {{ '%.2f'|format(b.limit_amount) }} ({{ b.percent_used }}%)</span></td>
+    <td>{{ '%.2f'|format(b.remaining) }}</td>
+    <td><span class="level {{ b.level }}">{{ {'within': 'Within limit', 'near': 'Near limit', 'exceeded': 'Exceeded'}[b.level] }}</span></td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>No active budgets. <a href="{{ url_for('budget.new_budget') }}">Set a budget</a>.</p>
+{% endif %}

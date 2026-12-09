@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Student Expense Tracker{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <span class="brand">Student Expense Tracker</span>
+  {% if user %}
+    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+    <a href="{{ url_for('expense_ledger.add_expense') }}">Add Expense</a>
+    <a href="{{ url_for('expense_ledger.list_expenses') }}">Expenses</a>
+    <a href="{{ url_for('budget.list_budgets') }}">Budgets</a>
+    <a href="{{ url_for('reporting.summary') }}">Summary</a>
+    <a href="{{ url_for('shared_expenses.groups') }}">Groups</a>
+    <a href="{{ url_for('notifications.inbox') }}">Notifications{% if unread %} <span class="badge">{{ unread }}</span>{% endif %}</a>
+    <a href="{{ url_for('identity.logout') }}">Log out ({{ user.name }})</a>
+  {% endif %}
+</header>
+<main>
+  {% for category, message in get_flashed_messages(with_categories=true) %}
+    <div class="flash {{ category }}">{{ message }}</div>
+  {% endfor %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>
